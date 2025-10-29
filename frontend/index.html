@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tulsi AI - Plant Disease Detection</title>
+    <link rel="stylesheet" href="/frontend/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='48' x='8' font-size='48'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+    
+    <!-- Background Elements -->
+    <div class="bg-gradient"></div>
+    <div class="floating-leaves">
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+        <div class="leaf leaf-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo-wrapper">
+                    <span class="logo-icon">🌿</span>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">Tulsi AI</span>
+                    <span class="brand-subtitle">Plant Health Assistant</span>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button id="themeToggle" class="nav-btn" aria-label="Toggle theme" title="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="nav-btn" id="helpBtn" aria-label="Help" title="Help">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-seedling"></i>
+                        AI-Powered Plant Care
+                    </div>
+                    <h1 class="hero-title">
+                        Diagnose <span class="gradient-text">Tulsi Leaf</span> Health Instantly
+                    </h1>
+                    <p class="hero-description">
+                        Upload a photo of your Tulsi leaf and get instant AI-powered diagnosis with detailed treatment recommendations and personalized care advice.
+                    </p>
+                    <div class="hero-features">
+                        <div class="feature">
+                            <i class="fas fa-robot"></i>
+                            <span>Multiple AI Models</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-leaf"></i>
+                            <span>Disease Detection</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-prescription-bottle"></i>
+                            <span>Treatment Plans</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upload & Analysis Section -->
+            <section class="analysis-section">
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-cloud-upload-alt"></i> Upload Leaf Image</h2>
+                        <p>Get started by uploading a clear photo of your Tulsi leaf</p>
+                    </div>
+
+                    <div class="upload-area">
+                        <div id="dropzone" class="dropzone" tabindex="0" aria-label="Image dropzone">
+                            <input id="fileInput" type="file" accept="image/*" hidden />
+                            <img id="preview" alt="Preview" class="preview hidden" />
+                            <div class="upload-placeholder">
+                                <div class="upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <h3>Drop your leaf image here</h3>
+                                <p>or <button id="browseBtn" class="browse-link">browse files</button></p>
+                                <div class="upload-info">
+                                    <i class="fas fa-info-circle"></i>
+                                    Supports JPG, PNG, JPEG — Max 10 MB
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Model Selection -->
+                    <div class="model-section">
+                        <div class="section-label">
+                            <i class="fas fa-brain"></i>
+                            Select AI Model
+                        </div>
+                        <div class="model-grid">
+                            <div class="model-option">
+                                <input type="radio" id="model-vgg16" name="model" value="vgg16" class="model-radio">
+                                <label for="model-vgg16" class="model-card">
+                                    <div class="model-icon">
+                                        <i class="fas fa-chess-rook"></i>
+                                    </div>
+                                    <div class="model-info">
+                                        <div class="model-name">VGG16</div>
+                                        <div class="model-desc">High Accuracy</div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="model-option">
+                                <input type="radio" id="model-mobilenet" name="model" value="mobilenet" class="model-radio">
+                                <label for="model-mobilenet" class="model-card">
+                                    <div class="model-icon">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                    <div class="model-info">
+                                        <div class="model-name">MobileNet</div>
+                                        <div class="model-desc">Fast & Efficient</div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="model-option">
+                                <input type="radio" id="model-custom_cnn" name="model" value="custom_cnn" class="model-radio">
+                                <label for="model-custom_cnn" class="model-card">
+                                    <div class="model-icon">
+                                        <i class="fas fa-cog"></i>
+                                    </div>
+                                    <div class="model-info">
+                                        <div class="model-name">Custom CNN</div>
+                                        <div class="model-desc">Balanced Performance</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button id="predictBtn" class="btn btn-primary" disabled>
+                            <i class="fas fa-search"></i>
+                            Analyze Image
+                        </button>
+                        <button id="clearBtn" class="btn btn-secondary" disabled>
+                            <i class="fas fa-times"></i>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultSection" class="results-section hidden" aria-live="polite">
+                <div class="results-card">
+                    <div class="results-header">
+                        <div class="results-title">
+                            <i class="fas fa-chart-line"></i>
+                            <h2>Analysis Results</h2>
+                        </div>
+                        <div id="confidencePill" class="confidence-badge hidden">
+                            <i class="fas fa-bullseye"></i>
+                            <span class="confidence-text">Confidence: 0%</span>
+                        </div>
+                    </div>
+
+                    <div class="results-content">
+                        <div class="diagnosis-summary">
+                            <div class="summary-card">
+                                <div class="summary-icon">
+                                    <i class="fas fa-diagnoses"></i>
+                                </div>
+                                <div class="summary-content">
+                                    <div class="summary-label">Diagnosis</div>
+                                    <div id="summary" class="summary-value"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="results-grid">
+                            <div class="probability-card">
+                                <div class="card-title">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <h3>Class Probabilities</h3>
+                                </div>
+                                <div id="probs" class="probability-list"></div>
+                            </div>
+
+                            <div class="recommendation-card">
+                                <div class="card-title">
+                                    <i class="fas fa-heartbeat"></i>
+                                    <h3>Treatment Recommendation</h3>
+                                </div>
+                                <div class="recommendation-content">
+                                    <pre id="recommendation" class="recommendation-text"></pre>
+                                    <div class="copy-hint">
+                                        <i class="fas fa-copy"></i>
+                                        Click to copy recommendation
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-tech">
+                    <span>Powered by TensorFlow & FastAPI</span>
+                    <div class="tech-icons">
+                        <i class="fas fa-leaf"></i>
+                        <i class="fas fa-robot"></i>
+                        <i class="fas fa-brain"></i>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Privacy</a>
+                    <a href="#" class="footer-link">Terms</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- AI Chatbot Widget -->
+    <div class="chatbot-widget">
+        <button id="chatbotToggle" class="chatbot-toggle">
+            <i class="fas fa-robot"></i>
+            <span class="notification-dot"></span>
+        </button>
+        <div id="chatbotPanel" class="chatbot-panel hidden">
+            <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <i class="fas fa-robot"></i>
+                    Tulsi AI Assistant
+                </div>
+                <button id="chatbotClose" class="chatbot-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="chatbotMessages" class="chatbot-messages">
+                <div class="chat-message bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Hello! I'm your Tulsi plant assistant. I can help you with plant care advice, disease information, and treatment recommendations. How can I assist you today?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Ask about plant care, diseases, or treatments..." />
+                <button id="chatbotSend" class="send-button">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay hidden" aria-hidden="true">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <div class="spinner-circle"></div>
+                <div class="spinner-leaf">
+                    <i class="fas fa-leaf"></i>
+                </div>
+            </div>
+            <div class="loading-text">
+                <h3>Analyzing Your Leaf</h3>
+                <p>Our AI is examining the image for disease patterns...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toasts" class="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+    <script src="/frontend/app.js"></script>
+    <script>
+        window.API_BASE = '';
+    </script>
+</body>
+</html>

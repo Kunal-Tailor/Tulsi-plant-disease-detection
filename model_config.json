@@ -1,0 +1,13 @@
+{
+  "best_model": "VGG16_Transfer",
+  "class_names": [
+    "bacterial",
+    "fungal",
+    "healthy",
+    "pests"
+  ],
+  "img_height": 224,
+  "img_width": 224,
+  "accuracy": 1.0,
+  "training_date": "2025-09-05 22:38:26"
+}

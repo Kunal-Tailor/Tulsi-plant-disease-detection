@@ -1,0 +1,91 @@
+# Virtual Environment
+tulsi_env/
+
+# Virtual Environment
+tulsi_env/
+
+# Large Model Files
+*.h5
+backup_models/# ==========================
+# Python cache and build files
+# ==========================
+
+__pycache__/
+*.pyc
+
+
+# ==========================
+# Virtual environment
+# ==========================
+tulsi_env/
+env/
+venv/
+ENV/
+*.env
+.env
+
+# ==========================
+# Jupyter Notebook
+# ==========================
+.ipynb_checkpoints/
+
+# ==========================
+# Dataset and large files
+# ==========================
+dataset/        # 🚫 Don't upload dataset folder
+data_split/
+test_images/
+uploads/
+_uploads/
+report_Images/
+reports_and_results/
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# ==========================
+# Model weights and training outputs
+# ==========================
+backup_models/
+checkpoints/
+*.h5
+*.hdf5
+*.pth
+*.pt
+*.ckpt
+*.weights
+*.onnx
+*.pkl
+*.joblib
+
+# ==========================
+# Frontend build and dependencies
+# ==========================
+frontend/node_modules/
+frontend/build/
+frontend/.next/
+frontend/dist/
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.production.local
+frontend/.env.test.local
+
+# ==========================
+# IDE and system files
+# ==========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ==========================
+# Temporary / Backup / Misc
+# ==========================
+*.bak
+*.tmp
+*.old
+~$*
+batch_scripts/*.log
+test_utilities/__pycache__/
